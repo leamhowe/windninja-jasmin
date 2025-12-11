@@ -35,13 +35,13 @@ Because the HPC has restricted internet access and storage quotas in `/tmp`, we 
 3.  **Build the Docker Image:**
     *Note: This takes 30-60 minutes as it compiles GDAL and OpenFOAM from source.*
     ```bash
-    docker build -t firelab/windninja:latest .
+    docker build -t windninja:latest .
     ```
 
 4.  **Export to File:**
     Save the built image to a portable tarball.
     ```bash
-    docker save firelab/windninja:latest -o windninja.tar
+    docker save windninja:latest -o windninja.tar
     ```
 
 ---
