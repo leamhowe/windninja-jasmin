@@ -4,7 +4,7 @@ This is the workflow I used to get WindNinja with the **Momentum (CFD) Solver** 
 
 First I tried installing openfoam with mamba but this caused some incompatibilities with the openfoam installation not being detected when compiling WindNinja. Not 100% sure why but there were also some incompatibilities and different naming syntaxes in OpenFOAM v24xx. Instead I used a **Container (Apptainer/Singularity)** as recommended in the WindNinja documentation which I missed initially: https://github.com/firelab/windninja/wiki/Building-WindNinja-with-Docker-and-Using-it-in-a-HPC-Environment
 
-However, I couldn't follow the exact steps on their tutorial on my windows laptop. Below are the steps:
+However, I couldn't follow the exact steps on their tutorial on my **windows** laptop. Below are the steps that worked for me:
 
 ## 1. Prerequisites
 
