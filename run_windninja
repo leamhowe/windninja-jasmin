@@ -1,0 +1,27 @@
+#!/bin/bash
+
+# =================================================================
+# WindNinja HPC Wrapper
+# Wraps the Apptainer container to look like a standard executable.
+# =================================================================
+
+# 1. Location of your container file (Update if you move it)
+CONTAINER="$HOME/windninja_hpc/windninja.sif"
+
+# 2. Check if the output folder needs creating
+# (This extracts the output path from your arguments if you provide one)
+OUTPUT_DIR=$(echo "$@" | grep -oP '(?<=--output_path=)[^ ]+')
+if [ ! -z "$OUTPUT_DIR" ] && [ ! -d "$OUTPUT_DIR" ]; then
+    echo "Wrapper: Creating output directory: $OUTPUT_DIR"
+    mkdir -p "$OUTPUT_DIR"
+fi
+
+# 3. The Execution Command
+# We use "$*" to pass whatever arguments you type to this script 
+# directly into the container.
+
+apptainer exec --cleanenv \
+  --bind "$PWD":/data \
+  --pwd /data \
+  "$CONTAINER" \
+  /bin/bash -c "source /opt/openfoam8/etc/bashrc; WindNinja_cli $*"
