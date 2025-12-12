@@ -122,3 +122,62 @@ apptainer exec --cleanenv \
     --year=2017 --month=10 --day=16 --hour=12 --minute=00 \
     --time_zone='Europe/London' \
     --uni_air_temp=288 --air_temp_units=K"
+```
+
+
+## update:
+
+added a wrapper for apptainer etc so now in new terminal you can just run
+
+```python
+~/windninja_hpc/windninja_run base_momentum.cfg
+```
+
+
+where base_momentum is a generic config file, e.g.
+
+```bash
+# ======================================================
+# WindNinja Configuration: Momentum (CFD) Base Settings
+# ======================================================
+
+# --- Basic IO ---
+# Note: output_path can be overridden on the command line
+write_ascii_output = true
+output_path = test_output_configfile
+
+# --- Mesh Settings ---
+mesh_resolution = 100
+units_mesh_resolution = m
+output_wind_height = 10
+units_output_wind_height = m
+
+# --- Physics / Momentum Solver ---
+momentum_flag = true
+number_of_iterations = 500
+vegetation = grass
+
+# --- Diurnal Settings ---
+diurnal_winds = true
+time_zone = Europe/London
+year = 2017
+month = 10
+day = 16
+hour = 12
+minute = 00
+
+# --- Environmental ---
+uni_cloud_cover = 0.0
+cloud_cover_units = fraction
+uni_air_temp = 288
+air_temp_units = K
+
+# --- Inputs (Adjust these per project) ---
+elevation_file = test_inputs/test_dem.tif
+initialization_method = griddedInitialization
+input_speed_grid = test_inputs/test_speed.asc
+input_dir_grid = test_inputs/test_dir.asc
+input_speed_units = mps
+input_wind_height = 10
+units_input_wind_height = m
+```
